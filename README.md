@@ -43,7 +43,14 @@
 </a> -->
 
 
-### Github Statistics
+### GitHub Statistics
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./profile-3d-contrib/profile-night-rainbow.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./profile-3d-contrib/profile-gitblock.svg">
+  <img src="./profile-3d-contrib/profile-gitblock.svg" alt="3D calendar of caicaishmily's GitHub contributions over the past year" width="100%">
+</picture>
+
  [![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=caicaishmily&layout=compact&langs_count=8)](https://github.com/anuraghazra/github-readme-stats) 
 
 <!-- ### Personal 

@@ -1,0 +1,35 @@
+name: Update 3D contribution calendar
+
+on:
+  push:
+    branches: [master]
+    paths: [.github/workflows/profile-3d.yml]
+  schedule:
+    - cron: "17 1 * * *" # 09:17 Beijing time
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-3d
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: yoshi389111/github-profile-3d-contrib@7d95e7d4cdc028dd1e1cbd957d65f35efb12ae39 # v0.9.3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+
+      - name: Publish the two README themes
+        run: |
+          git add profile-3d-contrib/profile-gitblock.svg profile-3d-contrib/profile-night-rainbow.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新 3D 贡献日历"
+          git push
